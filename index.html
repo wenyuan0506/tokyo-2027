@@ -56,7 +56,7 @@ h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--
 .flight .tm{font-size:15px}
 .pill{display:inline-block;font-size:13px;padding:1px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--water)}
 .pill.y{background:var(--yellow)}
-.dash{width:90px}
+.dash{width:100px}
 
 /* day tabs */
 .days{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none;margin:0 -16px;padding-left:16px;padding-right:16px}
@@ -231,14 +231,14 @@ footer{text-align:center;font-size:13px;opacity:.6;margin-top:30px}
       <div class="card flight">
         <div class="tag-top"><span class="pill">去程</span><span>4/10（六）</span></div>
         <div class="ap">高雄<small>KHH</small></div>
-        <svg class="dash" viewBox="0 0 90 30" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" fill="none" stroke-linecap="round"><path d="M4 22H86" stroke-dasharray="4 7"/><g class="float"><path d="M34 14L58 12L66 6L70 7L66 13L58 16L34 17z" fill="#A8D3E6" stroke-linejoin="round"/></g></g></svg>
+        <svg class="dash" viewBox="0 0 90 40" aria-hidden="true"><g stroke="#3E3A39" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 35H86" stroke-dasharray="4 7" stroke-width="3"/><g class="float"><path d="M30 17L22 5H13L19 17z" fill="#A8D3E6"/><path d="M16 17Q16 11 24 11H62Q74 11 82 18Q74 25 62 25H24Q16 25 16 17z" fill="#fff"/><path d="M46 22L36 34H46L60 22z" fill="#A8D3E6"/><path d="M67 14Q74 14 78 17.5"/><g fill="#3E3A39" stroke="none"><circle cx="30" cy="18" r="1.6"/><circle cx="37" cy="18" r="1.6"/><circle cx="44" cy="18" r="1.6"/><circle cx="51" cy="18" r="1.6"/><circle cx="58" cy="18" r="1.6"/></g></g></g></svg>
         <div class="ap">成田<small>NRT T1</small></div>
         <div class="tm">航班號待填</div><div></div><div class="tm">11:45 抵達</div>
       </div>
       <div class="card flight">
         <div class="tag-top"><span class="pill y">回程</span><span>4/16（五）BR107</span></div>
         <div class="ap">成田<small>NRT T1</small></div>
-        <svg class="dash" viewBox="0 0 90 30" aria-hidden="true"><g stroke="#3E3A39" stroke-width="3" fill="none" stroke-linecap="round"><path d="M4 22H86" stroke-dasharray="4 7"/><g class="float"><path d="M34 14L58 12L66 6L70 7L66 13L58 16L34 17z" fill="#F6D27A" stroke-linejoin="round"/></g></g></svg>
+        <svg class="dash" viewBox="0 0 90 40" aria-hidden="true"><g stroke="#3E3A39" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 35H86" stroke-dasharray="4 7" stroke-width="3"/><g class="float"><path d="M30 17L22 5H13L19 17z" fill="#F6D27A"/><path d="M16 17Q16 11 24 11H62Q74 11 82 18Q74 25 62 25H24Q16 25 16 17z" fill="#fff"/><path d="M46 22L36 34H46L60 22z" fill="#F6D27A"/><path d="M67 14Q74 14 78 17.5"/><g fill="#3E3A39" stroke="none"><circle cx="30" cy="18" r="1.6"/><circle cx="37" cy="18" r="1.6"/><circle cx="44" cy="18" r="1.6"/><circle cx="51" cy="18" r="1.6"/><circle cx="58" cy="18" r="1.6"/></g></g></g></svg>
         <div class="ap">高雄<small>KHH</small></div>
         <div class="tm">12:45 起飛</div><div></div><div class="tm">15:40 抵達</div>
       </div>
@@ -325,8 +325,7 @@ const DAYS = [
   ['8:30','早餐：SAISON bakery & coffee（五反田）',[T.walk()]],
   ['9:30','前往池袋太陽城',[T.jr('山手線')]],
   ['10:30','吉伊卡哇樂園',[T.walk()],{must:1,book:1}],
-  ['12:30','太陽城午餐、逛街',[]],
-  ['14:00','周邊角色商品店、動漫店',[T.walk()]],
+  ['12:30','太陽城午餐、逛街（含周邊角色商品店、動漫店）',[T.walk()]],
   ['17:00','HARBS 池袋 PARCO 店，吃水果千層',[T.walk()],{must:1}],
   ['18:00','池袋逛街、晚餐',[T.walk()]],
   ['19:00','回飯店',[T.jr('山手線')]]]},
@@ -408,7 +407,8 @@ const P = {
  '0|19:00':[{i:'station',n:'東京車站地下街',a:'東京都千代田区丸の内1-9-1',q:'東京駅 一番街'}],
  '1|9:00':[{i:'shrine',n:'明治神宮',a:'東京都渋谷区代々木神園町1-1'}],
  '1|10:00':[{i:'bread',n:'吉伊卡哇麵包房（OMOCADO 3F）',a:'東京都渋谷区神宮前4-30-3 東急プラザ表参道原宿',q:'ちいかわベーカリー 東急プラザ表参道原宿'}],
- '1|12:00':[{i:'omu',n:'オムライス&洋食 Yellow',a:'地址待確認，點此在地圖搜尋店名',q:'オムライス&洋食 yellow'}],
+ '1|12:00':[{i:'omu',n:'オムライス&洋食 Yellow（yellow 表参道）',a:'東京都港区南青山5-10-1 H2 AOYAMA BUILDING 2F',q:'yellow 表参道 東京都港区南青山5-10-1 H2 AOYAMA BUILDING'}],
+ '1|13:00':[{i:'bag',n:'原宿 竹下通り',a:'東京都渋谷区神宮前1丁目',q:'竹下通り 原宿'},{i:'bag',n:'表參道',a:'東京都渋谷区神宮前4丁目（表参道ヒルズ：神宮前4-12-10）',q:'表参道ヒルズ'},{i:'bag',n:'貓街（キャットストリート）',a:'東京都渋谷区神宮前6丁目（原宿～澀谷間的舊澀谷川步道）',q:'キャットストリート 原宿'}],
  '1|15:00':[{i:'bag',n:'澀谷 PARCO',a:'東京都渋谷区宇田川町15-1'},{i:'bag',n:'MIYASHITA PARK',a:'東京都渋谷区渋谷1-6-10'}],
  '1|17:00':[{i:'sky',n:'SHIBUYA SKY',a:'東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 屋上'}],
  '1|19:00':[{i:'pot',n:'しゃぶしゃぶ つかだ 渋谷店',a:'東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 12F',q:'しゃぶしゃぶつかだ 渋谷スクランブルスクエア店'}],
@@ -416,6 +416,7 @@ const P = {
  '2|13:00':[{i:'sakura',n:'河口湖北岸（大石公園一帶）',a:'山梨県南都留郡富士河口湖町大石',q:'大石公園 河口湖'}],
  '3|8:30':[{i:'bread',n:'SAISON bakery & coffee',a:'東京都品川区東五反田2-8-3 五反田ASビル 1F'}],
  '3|10:30':[{i:'park',n:'ちいかわパーク（吉伊卡哇樂園）',a:'東京都豊島区東池袋3-3-5 サンシャインシティ アネックス B1F・1F（入口在 B1F）'}],
+ '3|12:30':[{i:'bowl',n:'池袋太陽城（Sunshine City）',a:'東京都豊島区東池袋3-1-1',q:'サンシャインシティ 池袋'},{i:'bag',n:'寶可夢中心 MEGATOKYO（太陽城 ALPA 2F）',a:'東京都豊島区東池袋3-1-2 サンシャインシティ アルパ 2F',q:'ポケモンセンターMEGATOKYO'}],
  '3|17:00':[{i:'cake',n:'HARBS 池袋 PARCO 店',a:'東京都豊島区南池袋1-28-2 池袋PARCO 本館 B1F'}],
  '4|8:00':[{i:'sea',n:'東京迪士尼海洋',a:'千葉県浦安市舞浜1-13',q:'東京ディズニーシー'}],
  '5|10:00':[{i:'lantern',n:'淺草寺',a:'東京都台東区浅草2-3-1'}],
