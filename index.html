@@ -21,7 +21,7 @@
   --paper:#FFFCF6; --ink:#3E3A39; --ink-sub:#5F5957; --ink-muted:#665F5D; --focus:#245D7A;
   --coral:#F2A497; --yellow:#F6D27A; --water:#A8D3E6; --green:#B9DAA5;
   --coral-l:#FBE3DE; --yellow-l:#FCF1D3; --water-l:#E3F1F7; --green-l:#E8F3E1;
-  --r:22px; --line:3px; --nav-h:62px; --days-h:84px;
+  --r:22px; --line:3px; --nav-h:92px; --days-h:84px;
   --tl-t:52px; --tl-gap:28px; --tl-x:66px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -33,6 +33,12 @@ svg{display:block;max-width:100%}
 
 /* nav */
 nav{position:fixed;top:0;left:0;right:0;z-index:20;background:var(--paper);border-bottom:var(--line) solid var(--ink);padding-top:env(safe-area-inset-top);box-shadow:0 3px 0 rgba(62,58,57,.08)}
+.clockbar{border-bottom:2px dashed rgba(62,58,57,.16);background:var(--paper)}
+.clockbar-in{max-width:560px;margin:0 auto;padding:5px 14px 4px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ck-item{display:inline-flex;align-items:center;gap:6px;min-width:0;white-space:nowrap}
+.ck-tag{display:inline-flex;align-items:center;font-size:11px;line-height:1.3;padding:1px 7px;border:1.5px solid var(--ink);border-radius:999px}
+.ck-tag.jp{background:var(--water-l)}
+.ck-tag.tw{background:var(--yellow-l)}
 nav ul{list-style:none;display:flex;align-items:center;gap:6px;max-width:560px;margin:0 auto;padding:7px 12px}
 nav li{flex:1;min-width:0}
 nav a{display:flex;align-items:center;justify-content:center;min-height:44px;color:var(--ink);text-decoration:none;font-size:15px;line-height:1.2;padding:6px 4px;border-radius:999px;border:2px solid transparent;white-space:nowrap;transition:background-color .15s,border-color .15s,box-shadow .15s,transform .15s}
@@ -229,12 +235,14 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
   .thumb{flex:0 0 52px;width:52px;height:52px}
 }
 @media (max-width:360px){
+  .clockbar-in{font-size:12px;padding:4px 10px}
   nav a{font-size:14px;padding:6px 2px}
   .count{gap:8px}
   .dash{width:88px}
 }
 @media (max-height:480px){
-  :root{--nav-h:50px;--days-h:62px}
+  :root{--nav-h:76px;--days-h:62px}
+  .clockbar-in{padding:2px 12px;font-size:12px}
   nav ul{padding:4px 12px}
   nav a{min-height:38px;padding:4px}
   .days{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
@@ -246,6 +254,12 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
 </head>
 <body>
 <nav>
+  <div class="clockbar" aria-label="目前時間">
+    <div class="clockbar-in">
+      <span class="ck-item"><span class="ck-tag jp">東京</span><time id="ck-jp">--/--（-）--:--:--</time></span>
+      <span class="ck-item"><span class="ck-tag tw">台灣</span><time id="ck-tw">--:--:--</time></span>
+    </div>
+  </div>
   <ul>
     <li><a href="#home">首頁</a></li>
     <li><a href="#flight">航班</a></li>
@@ -671,6 +685,28 @@ function tick(){
 }
 tick(); if(Date.now()<END) cdTimer=setInterval(tick,30000);
 
+/* live clock (JST & TPE) */
+const ckJp=document.getElementById('ck-jp'), ckTw=document.getElementById('ck-tw');
+const CK_W=['日','一','二','三','四','五','六'];
+const ckJpFmt=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const ckTwFmt=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function ckParts(fmt,d){
+  const p={};
+  for(const x of fmt.formatToParts(d)) if(x.type!=='literal') p[x.type]=x.value;
+  if(p.hour==='24') p.hour='00';
+  return p;
+}
+function tickClock(){
+  if(document.hidden || !ckJp || !ckTw) return;
+  const now=new Date(), jp=ckParts(ckJpFmt,now), tw=ckParts(ckTwFmt,now);
+  const w=CK_W[new Date(Date.UTC(+jp.year,+jp.month-1,+jp.day)).getUTCDay()];
+  setTxt(ckJp,`${+jp.month}/${+jp.day}（${w}）${jp.hour.padStart(2,'0')}:${jp.minute.padStart(2,'0')}:${jp.second.padStart(2,'0')}`);
+  setTxt(ckTw,`${tw.hour.padStart(2,'0')}:${tw.minute.padStart(2,'0')}:${tw.second.padStart(2,'0')}`);
+}
+tickClock();
+setInterval(tickClock,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tickClock()});
+
 /* todo */
 const TODO=[
  ['已訂好',[['機票','',1],['OMO5 東京五反田','',1]]],
@@ -757,7 +793,15 @@ function setActiveNav(id){
   });
 }
 function syncNav(){
-  const navH=document.querySelector('nav')?.offsetHeight||64;
+  const nav=document.querySelector('nav');
+  const navH=nav?.offsetHeight||92;
+  if(nav){
+    const barH=(nav.querySelector('.clockbar')?.offsetHeight||0)+(nav.querySelector('ul')?.offsetHeight||0)+3;
+    if(barH>3){
+      const v=barH+'px';
+      if(document.documentElement.style.getPropertyValue('--nav-h')!==v) document.documentElement.style.setProperty('--nav-h',v);
+    }
+  }
   let id=secs[0].id;
   if(scrollY<=24) id=secs[0].id;
   else if(innerHeight+scrollY>=document.documentElement.scrollHeight-24) id=secs[secs.length-1].id;
