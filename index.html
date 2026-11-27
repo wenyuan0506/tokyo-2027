@@ -71,16 +71,12 @@ h2::before{content:"✿";content:"✿" / "";flex:0 0 auto;font-size:17px;line-he
 
 /* hero */
 .hero{position:relative;padding:0;overflow:hidden;background:var(--water-l)}
-.hero::before{content:"";position:absolute;top:10px;left:50%;transform:translateX(-50%) rotate(-4deg);width:68px;height:20px;background:repeating-linear-gradient(90deg,rgba(245,181,198,.5) 0 5px,rgba(246,210,122,.42) 5px 10px);border:1.5px solid rgba(62,58,57,.22);border-radius:2px;pointer-events:none;z-index:2}
 .hero>svg{width:100%;height:auto}
 .hero-txt{background:#fff;border-top:var(--line) solid var(--ink);padding:18px 16px 20px;text-align:center}
 .hero h1{font-size:28px;font-weight:normal;line-height:1.25;letter-spacing:2px}
 .hero .sub{font-size:clamp(13px,3.6vw,15px);color:var(--ink-sub);margin-top:4px}
 .count{display:grid;grid-template-columns:repeat(3,minmax(0,92px));justify-content:center;gap:10px;margin-top:14px}
 .count div{padding:8px 6px;border:var(--line) solid var(--ink);border-radius:20px;background:var(--yellow-l);box-shadow:0 3px 0 var(--ink)}
-.count div:nth-child(1){transform:rotate(-2deg)}
-.count div:nth-child(2){transform:rotate(1.5deg)}
-.count div:nth-child(3){transform:rotate(-1deg)}
 .count b{display:block;font-size:26px;font-weight:normal;line-height:1.15;font-variant-numeric:tabular-nums}
 .count small{display:block;font-size:12.5px;color:var(--ink-sub);margin-top:2px}
 .count div:nth-child(2){background:var(--coral-l)}
@@ -183,7 +179,6 @@ h2::before{content:"✿";content:"✿" / "";flex:0 0 auto;font-size:17px;line-he
 
 /* hotel */
 .hotel{position:relative;display:grid;gap:14px}
-.hotel::before{content:"";position:absolute;top:-6px;left:24px;transform:rotate(5deg);width:58px;height:18px;background:repeating-linear-gradient(90deg,rgba(246,210,122,.48) 0 5px,rgba(245,181,198,.45) 5px 10px);border:1.5px solid rgba(62,58,57,.22);border-radius:2px;pointer-events:none;z-index:2}
 .hotel>svg{width:100%;height:auto;border:2px solid var(--ink);border-radius:16px;background:linear-gradient(#E3F1F7 88.9%,#E8F3E1 88.9%);overflow:hidden}
 .hotel dl{display:grid;grid-template-columns:52px 1fr;gap:10px 12px;font-size:15px;align-items:baseline}
 .hotel dt{color:var(--ink-sub);font-size:13.5px}
@@ -226,7 +221,6 @@ footer::before{content:"✿ ❀ ✿";content:"✿ ❀ ✿" / "";display:block;ma
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .petal{opacity:0}
-  .count div{transform:none!important}
   .days button:hover,.days button[aria-selected="true"],.today-btn:hover,.addr:hover,.btn:hover,.tag:hover{transform:none}
   .addr:hover .addr-go{transform:none}
 }
