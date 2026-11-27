@@ -1,4 +1,4 @@
-const CACHE = 'tokyo-2027-v1';
+const CACHE = 'tokyo-2027-v2';
 const CORE = [
   './',
   './index.html',
