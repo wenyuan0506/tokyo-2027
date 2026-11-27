@@ -4,7 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FFFCF6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="東京旅行">
 <title>東京櫻花小旅行</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -38,6 +44,12 @@ main{padding-top:calc(var(--nav-h) + 18px + env(safe-area-inset-top));padding-bo
 section{margin-top:32px}
 section:first-child{margin-top:0}
 h2{font-size:22px;font-weight:normal;line-height:1.3;letter-spacing:.5px;display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.sec-head h2{margin-bottom:0}
+.today-btn{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 12px;font-family:inherit;font-size:13px;color:var(--ink);background:var(--green-l);border:2px solid var(--ink);border-radius:999px;cursor:pointer;box-shadow:0 2px 0 var(--ink);transition:transform .15s,background-color .15s,box-shadow .15s}
+.today-btn:active{transform:translateY(1px);box-shadow:none}
+.today-btn[hidden]{display:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 h2::before{content:"";flex:0 0 auto;width:14px;height:14px;border-radius:50%;background:var(--coral);border:var(--line) solid var(--ink)}
 #flight h2::before{background:var(--water)}
 #plan h2::before{background:var(--coral)}
@@ -95,6 +107,9 @@ h2::before{content:"";flex:0 0 auto;width:14px;height:14px;border-radius:50%;bac
 .tl li{display:grid;grid-template-columns:var(--tl-t) minmax(0,1fr);gap:var(--tl-gap);padding:12px 0 0;position:relative}
 .tl li::before{content:"";position:absolute;left:var(--tl-x);top:17px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:var(--line) solid var(--ink);z-index:1}
 .tl li.must::before{background:var(--yellow);box-shadow:0 0 0 3px var(--yellow-l)}
+.tl li.now::before{background:var(--coral);box-shadow:0 0 0 4px var(--coral-l)}
+.tl li.now>div:last-child{background:var(--coral-l);margin:-4px -4px 4px 0;padding:8px 10px 10px;border-radius:14px;border:2px solid var(--ink)}
+.tl li.now:not(:last-child)>div:last-child{padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .tl li:not(:last-child)>div:last-child{padding-bottom:12px;border-bottom:2px dashed rgba(62,58,57,.12)}
 .tl li:last-child{padding-bottom:4px}
 .tl .t{font-size:14.5px;line-height:1.45;text-align:right;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -109,17 +124,23 @@ h2::before{content:"";flex:0 0 auto;width:14px;height:14px;border-radius:50%;bac
 .tag.walk{background:#fff}
 .tag.must{background:var(--ink);color:var(--yellow);border-color:var(--ink)}
 .tag.book{background:var(--coral-l);border-style:dashed}
+.tag.now-tag{background:var(--coral);color:var(--ink)}
 .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .row .main{flex:1;min-width:0}
 .thumb{flex:0 0 56px;width:56px;height:56px;border:var(--line) solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 2px 0 var(--ink)}
 .thumb svg{width:100%;height:100%}
-.addr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--ink);text-decoration:none;padding:8px 10px;background:var(--yellow-l);border:2px solid var(--ink);border-radius:14px;box-shadow:0 2px 0 var(--ink);overflow-wrap:anywhere;word-break:normal;transition:background-color .15s,transform .15s,box-shadow .15s}
-.addr + .addr{margin-top:6px}
+.addr-row{display:flex;align-items:stretch;gap:6px;margin-top:8px}
+.addr-row + .addr-row{margin-top:6px}
+.addr{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;font-size:12.5px;line-height:1.45;color:var(--ink);text-decoration:none;padding:8px 10px;background:var(--yellow-l);border:2px solid var(--ink);border-radius:14px;box-shadow:0 2px 0 var(--ink);overflow-wrap:anywhere;word-break:normal;transition:background-color .15s,transform .15s,box-shadow .15s}
 .addr-txt{flex:1;min-width:0}
 .addr b{font-weight:normal;display:block;font-size:13.5px;margin-bottom:1px}
 .addr-txt span{display:block;color:var(--ink-sub)}
 .addr-go{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--ink);display:grid;place-items:center;font-size:13px;line-height:1}
 .addr:active{transform:translateY(2px);box-shadow:none}
+.addr-cp{flex:0 0 auto;min-width:46px;min-height:44px;padding:6px 8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-family:inherit;font-size:11.5px;line-height:1.2;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:14px;box-shadow:0 2px 0 var(--ink);cursor:pointer;transition:background-color .15s,transform .15s,box-shadow .15s}
+.addr-cp b{font-weight:normal;font-size:14px;line-height:1}
+.addr-cp:active{transform:translateY(2px);box-shadow:none}
+.addr-cp.ok{background:var(--green)}
 .note{font-size:13px;line-height:1.5;margin-top:7px;padding:6px 10px;background:var(--water-l);border:1.5px solid rgba(62,58,57,.28);border-left:4px solid var(--water);border-radius:10px;display:block}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px;padding-top:12px;border-top:2px dashed rgba(62,58,57,.22)}
 .legend-lbl{font-size:12.5px;color:var(--ink-sub);margin-right:2px}
@@ -152,19 +173,26 @@ h2::before{content:"";flex:0 0 auto;width:14px;height:14px;border-radius:50%;bac
 .hotel dl{display:grid;grid-template-columns:52px 1fr;gap:10px 12px;font-size:15px;align-items:baseline}
 .hotel dt{color:var(--ink-sub);font-size:13.5px}
 .hotel dd{min-width:0;line-height:1.5;overflow-wrap:anywhere}
-.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;text-align:center;color:var(--ink);text-decoration:none;background:var(--yellow);border:var(--line) solid var(--ink);border-radius:999px;padding:10px 18px;box-shadow:0 3px 0 var(--ink);transition:transform .15s,box-shadow .15s,background-color .15s}
+.hotel-actions{display:grid;grid-template-columns:1fr auto;gap:8px}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;font-family:inherit;font-size:15px;text-align:center;color:var(--ink);text-decoration:none;background:var(--yellow);border:var(--line) solid var(--ink);border-radius:999px;padding:10px 18px;box-shadow:0 3px 0 var(--ink);cursor:pointer;transition:transform .15s,box-shadow .15s,background-color .15s}
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.btn.sub-btn{background:#fff;padding:10px 14px;font-size:14px;white-space:nowrap}
+.btn.sub-btn.ok{background:var(--green)}
 footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
 
 @media(hover:hover){
   nav a:not(.on):hover{background:var(--yellow-l);border-color:rgba(62,58,57,.35)}
   .days button:not([aria-selected="true"]):hover{background:var(--coral-l);transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+  .today-btn:hover{background:var(--green);transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
   .addr:hover{background:var(--yellow);transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
+  .addr-cp:not(.ok):hover{background:var(--yellow-l);transform:translateY(-1px);box-shadow:0 3px 0 var(--ink)}
   .todo label:hover{background:var(--paper)}
   .btn:hover{background:#FAD988;transform:translateY(-2px);box-shadow:0 5px 0 var(--ink)}
+  .btn.sub-btn:not(.ok):hover{background:var(--yellow-l)}
 }
 
 /* illustration motion */
+.paused,.paused *{animation-play-state:paused!important}
 .cloud{animation:drift 9s ease-in-out infinite alternate}
 .cloud.c2{animation-duration:12s;animation-delay:-4s}
 @keyframes drift{from{transform:translateX(-8px)}to{transform:translateX(10px)}}
@@ -185,7 +213,7 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
   .petal{opacity:0}
-  .days button:hover,.days button[aria-selected="true"],.addr:hover,.btn:hover{transform:none}
+  .days button:hover,.days button[aria-selected="true"],.today-btn:hover,.addr:hover,.addr-cp:hover,.btn:hover{transform:none}
 }
 @media (min-width:520px){
   .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;overflow-x:visible}
@@ -204,6 +232,15 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
   nav a{font-size:14px;padding:6px 2px}
   .count{gap:8px}
   .dash{width:88px}
+}
+@media (max-height:480px){
+  :root{--nav-h:50px;--days-h:62px}
+  nav ul{padding:4px 12px}
+  nav a{min-height:38px;padding:4px}
+  .days{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+  .days button{min-height:44px;padding:4px 8px;border-radius:14px}
+  .days button b{font-size:15px}
+  .days button small{font-size:11px;margin-top:1px}
 }
 </style>
 </head>
@@ -272,7 +309,7 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
       <div class="hero-txt">
         <h1>東京櫻花小旅行</h1>
         <p class="sub">2027 / 4/10（六）– 4/16（五）・7 天 6 夜</p>
-        <div class="count" id="count" aria-live="polite">
+        <div class="count" id="count">
           <div><b id="cd-d">--</b><small>天</small></div>
           <div><b id="cd-h">--</b><small>小時</small></div>
           <div><b id="cd-m">--</b><small>分鐘</small></div>
@@ -287,11 +324,11 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
     <h2>航班</h2>
     <div class="flights">
       <div class="card flight">
-        <div class="tag-top"><span class="pill">去程</span><span>4/10（六）</span></div>
+        <div class="tag-top"><span class="pill">去程</span><span>4/10（六）BR108</span></div>
         <div class="ap">高雄<small>KHH</small></div>
         <svg class="dash" viewBox="0 0 90 40" aria-hidden="true"><g stroke="#3E3A39" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 35H86" stroke-dasharray="4 7" stroke-width="3"/><g class="float"><path d="M30 17L22 5H13L19 17z" fill="#A8D3E6"/><path d="M16 17Q16 11 24 11H62Q74 11 82 18Q74 25 62 25H24Q16 25 16 17z" fill="#fff"/><path d="M46 22L36 34H46L60 22z" fill="#A8D3E6"/><path d="M67 14Q74 14 78 17.5"/><g fill="#3E3A39" stroke="none"><circle cx="30" cy="18" r="1.6"/><circle cx="37" cy="18" r="1.6"/><circle cx="44" cy="18" r="1.6"/><circle cx="51" cy="18" r="1.6"/><circle cx="58" cy="18" r="1.6"/></g></g></g></svg>
         <div class="ap">成田<small>NRT T1</small></div>
-        <div class="tm">航班號待填</div><div></div><div class="tm">11:45 抵達</div>
+        <div class="tm">07:00 起飛</div><div></div><div class="tm">11:45 抵達</div>
       </div>
       <div class="card flight">
         <div class="tag-top"><span class="pill y">回程</span><span>4/16（五）BR107</span></div>
@@ -305,7 +342,10 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
 
   <!-- PLAN -->
   <section id="plan">
-    <h2>每日行程</h2>
+    <div class="sec-head">
+      <h2>每日行程</h2>
+      <button type="button" id="jump-today" class="today-btn" hidden>回到今天</button>
+    </div>
     <div class="card" id="day" role="tabpanel"></div>
     <div class="days" role="tablist" id="days"></div>
   </section>
@@ -337,13 +377,19 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
         <dt>地址</dt><dd>〒141-0031 東京都品川区西五反田8-4-13（五反田 JP 大樓高樓層）</dd>
         <dt>步行</dt><dd>五反田站約 6 分鐘；東急池上線「大崎廣小路站」約 1 分鐘</dd>
         <dt>早餐</dt><dd>不含早餐</dd>
+        <dt>入住</dt><dd>自動報到機辦理（15:00 入住／11:00 退房）</dd>
+        <dt>寄放</dt><dd>入住前一天至退房當天皆可寄放行李（Agoda 訂房異動由 Agoda 處理）</dd>
         <dt>狀態</dt><dd><span class="tag metro">已訂好</span></dd>
       </dl>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=OMO5+%E6%9D%B1%E4%BA%AC%E4%BA%94%E5%8F%8D%E7%94%B0+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E8%A5%BF%E4%BA%94%E5%8F%8D%E7%94%B08-4-13" target="_blank" rel="noopener">在 Google 地圖開啟</a>
+      <div class="hotel-actions">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=OMO5+%E6%9D%B1%E4%BA%AC%E4%BA%94%E5%8F%8D%E7%94%B0+%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%93%81%E5%B7%9D%E5%8C%BA%E8%A5%BF%E4%BA%94%E5%8F%8D%E7%94%B08-4-13" target="_blank" rel="noopener">在 Google 地圖開啟</a>
+        <button type="button" class="btn sub-btn" data-copy="〒141-0031 東京都品川区西五反田8-4-13 OMO5 東京五反田" aria-label="複製飯店日文地址">複製地址</button>
+      </div>
     </div>
   </section>
 
   <footer>一路平安，玩得開心 ✿</footer>
+  <div id="sr-msg" class="sr-only" aria-live="polite"></div>
 </main>
 
 <script>
@@ -353,43 +399,43 @@ const T = {
 };
 const DAYS = [
  {d:'4/10',w:'六',title:'抵達・東京車站',sub:'成田 → 品川 → 五反田 → 東京車站',art:'station',items:[
-  ['11:45','抵達成田第 1 航廈，兌換 N’EX',[T.plane('飛機')]],
+  ['11:45','抵達成田第 1 航廈，兌換 N’EX',[T.plane('飛機')],{places:[{i:'plane',n:'成田國際機場 第 1 航廈',a:'千葉県成田市古込1-1'}]}],
   ['13:14','搭 N’EX 到品川（14:23 到），轉山手線到五反田',[T.jr('N’EX'),T.jr('山手線')]],
-  ['14:30','OMO5 寄放行李或入住',[T.walk()]],
-  ['15:00','東京車站買 BRULEE MERIZE BRULETTA（預留排隊時間）',[T.jr('山手線')],{must:1}],
-  ['17:30','晚餐：炭焼 うな富士 八重洲店（3F）',[T.walk()],{must:1,book:1}],
-  ['19:00','逛東京車站地下街、買伴手禮',[T.walk()]],
+  ['14:30','OMO5 寄放行李或入住',[T.walk()],{places:[{i:'hotel',n:'OMO5 東京五反田',a:'東京都品川区西五反田8-4-13',q:'OMO5東京五反田 東京都品川区西五反田8-4-13'}]}],
+  ['15:00','東京車站買 BRULEE MERIZE BRULETTA（預留排隊時間）',[T.jr('山手線')],{must:1,note:'五反田放行李＋山手線約需 35 分鐘，實際約 15:15 抵達；若下午完售可改逛東京一番街',places:[{i:'sweets',n:'BRULEE MERIZE（東京ギフトパレット）',a:'JR 東京站內・八重洲北口剪票口附近',q:'BRULEE MERIZE 東京ギフトパレット店'}]}],
+  ['17:30','晚餐：炭焼 うな富士 八重洲店（3F）',[T.walk()],{must:1,book:1,places:[{i:'bowl',n:'炭焼 うな富士 八重洲店',a:'東京都中央区八重洲2-2-1 東京ミッドタウン八重洲 3F'}]}],
+  ['19:00','逛東京車站地下街、買伴手禮',[T.walk()],{places:[{i:'station',n:'東京車站地下街',a:'東京都千代田区丸の内1-9-1',q:'東京駅 一番街'}]}],
   ['20:30','回五反田',[T.jr('山手線')]]]},
  {d:'4/11',w:'日',title:'明治神宮・原宿・澀谷',sub:'週日人多，早點出門',art:'torii',items:[
   ['8:00','早餐後出發（飯店不含早餐）',[]],
-  ['9:00','明治神宮，參拜夫婦楠',[T.jr('山手線')],{must:1}],
-  ['10:00','吉伊卡哇麵包房（表參道 OMOCADO 3F）',[T.walk()],{must:1,book:1}],
-  ['12:00','午餐：オムライス&洋食 Yellow（黃色歐姆蛋包飯）',[T.walk()]],
-  ['13:00','逛原宿、表參道、貓街',[T.walk()]],
-  ['15:00','澀谷 PARCO → MIYASHITA PARK',[T.walk()]],
-  ['17:00','SHIBUYA SKY 看日落',[T.walk()],{must:1,book:1,note:'4 月中日落約 18:10，建議訂 17:20–17:40 場次'}],
-  ['19:00','晚餐：しゃぶしゃぶ つかだ 澀谷店',[T.walk()],{book:1}],
+  ['9:00','明治神宮，參拜夫婦楠',[T.jr('山手線')],{must:1,places:[{i:'shrine',n:'明治神宮',a:'東京都渋谷区代々木神園町1-1'}]}],
+  ['10:00','吉伊卡哇麵包房（表參道 OMOCADO 3F）',[T.walk()],{must:1,book:1,places:[{i:'bread',n:'吉伊卡哇麵包房（OMOCADO 3F）',a:'東京都渋谷区神宮前4-30-3 東急プラザ表参道原宿',q:'ちいかわベーカリー 東急プラザ表参道原宿'}]}],
+  ['12:00','午餐：オムライス&洋食 Yellow（黃色歐姆蛋包飯）',[T.walk()],{places:[{i:'omu',n:'オムライス&洋食 Yellow（yellow 表参道）',a:'東京都港区南青山5-10-1 H2 AOYAMA BUILDING 2F',q:'yellow 表参道 東京都港区南青山5-10-1 H2 AOYAMA BUILDING'}]}],
+  ['13:00','逛原宿、表參道、貓街',[T.walk()],{places:[{i:'bag',n:'原宿 竹下通り',a:'東京都渋谷区神宮前1丁目',q:'竹下通り 原宿'},{i:'bag',n:'表參道',a:'東京都渋谷区神宮前4丁目（表参道ヒルズ：神宮前4-12-10）',q:'表参道ヒルズ'},{i:'bag',n:'貓街（キャットストリート）',a:'東京都渋谷区神宮前6丁目（原宿～澀谷間的舊澀谷川步道）',q:'キャットストリート 原宿'}]}],
+  ['15:00','澀谷 PARCO → MIYASHITA PARK',[T.walk()],{places:[{i:'bag',n:'澀谷 PARCO',a:'東京都渋谷区宇田川町15-1'},{i:'bag',n:'MIYASHITA PARK',a:'東京都渋谷区渋谷1-6-10'}]}],
+  ['17:00','SHIBUYA SKY 看日落',[T.walk()],{must:1,book:1,note:'4 月中日落約 18:10，建議訂 17:20–17:40 場次',places:[{i:'sky',n:'SHIBUYA SKY',a:'東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 屋上'}]}],
+  ['19:00','晚餐：しゃぶしゃぶ つかだ 澀谷店',[T.walk()],{book:1,places:[{i:'pot',n:'しゃぶしゃぶ つかだ 渋谷店',a:'東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 12F',q:'しゃぶしゃぶつかだ 渋谷スクランブルスクエア店'}]}],
   ['20:30','澀谷十字路口夜拍，回飯店',[T.jr('山手線')]]]},
  {d:'4/12',w:'一',title:'富士山・河口湖',sub:'KKday 一日團',art:'fuji',items:[
   ['7:00','前往集合地點',[T.jr('電車')]],
   ['8:00','搭巴士前往富士山周邊',[T.bus('巴士')]],
-  ['10:00','河口湖拍富士山',[],{must:1}],
+  ['10:00','河口湖拍富士山',[],{must:1,places:[{i:'fuji',n:'河口湖',a:'山梨県南都留郡富士河口湖町',q:'河口湖'}]}],
   ['12:00','午餐（依團程）',[]],
-  ['13:00','北岸櫻花步道',[T.walk()],{must:1,note:'4 月中旬通常是櫻花季'}],
+  ['13:00','北岸櫻花步道',[T.walk()],{must:1,note:'4 月中旬通常是櫻花季',places:[{i:'sakura',n:'河口湖北岸（大石公園一帶）',a:'山梨県南都留郡富士河口湖町大石',q:'大石公園 河口湖'}]}],
   ['15:30','返回東京',[T.bus('巴士')]],
   ['18:00','晚餐：壽司（太晚就在五反田附近簡單吃）',[]],
   ['19:30','回飯店',[T.walk()]]]},
  {d:'4/13',w:'二',title:'池袋・吉伊卡哇樂園',sub:'太陽城一日逛到底',art:'city',items:[
-  ['8:30','早餐：SAISON bakery & coffee（五反田）',[T.walk()]],
+  ['8:30','早餐：SAISON bakery & coffee（五反田）',[T.walk()],{places:[{i:'bread',n:'SAISON bakery & coffee',a:'東京都品川区東五反田2-8-3 五反田ASビル 1F'}]}],
   ['9:30','前往池袋太陽城',[T.jr('山手線')]],
-  ['10:30','吉伊卡哇樂園',[T.walk()],{must:1,book:1}],
-  ['12:30','太陽城午餐、逛街（含周邊角色商品店、動漫店）',[T.walk()]],
-  ['17:00','HARBS 池袋 PARCO 店，吃水果千層',[T.walk()],{must:1}],
+  ['10:30','吉伊卡哇樂園',[T.walk()],{must:1,book:1,places:[{i:'park',n:'ちいかわパーク（吉伊卡哇樂園）',a:'東京都豊島区東池袋3-3-5 サンシャインシティ アネックス B1F・1F（入口在 B1F）'}]}],
+  ['12:30','太陽城午餐、逛街（含周邊角色商品店、動漫店）',[T.walk()],{places:[{i:'bowl',n:'池袋太陽城（Sunshine City）',a:'東京都豊島区東池袋3-1-1',q:'サンシャインシティ 池袋'},{i:'bag',n:'寶可夢中心 MEGATOKYO（太陽城 ALPA 2F）',a:'東京都豊島区東池袋3-1-2 サンシャインシティ アルパ 2F',q:'ポケモンセンターMEGATOKYO'}]}],
+  ['17:00','HARBS 池袋 PARCO 店，吃水果千層',[T.walk()],{must:1,places:[{i:'cake',n:'HARBS 池袋 PARCO 店',a:'東京都豊島区南池袋1-28-2 池袋PARCO 本館 B1F'}]}],
   ['18:00','池袋逛街、晚餐',[T.walk()]],
   ['19:00','回飯店',[T.jr('山手線')]]]},
  {d:'4/14',w:'三',title:'東京迪士尼海洋',sub:'開園衝刺日',art:'sea',items:[
   ['7:00','出發：山手線 → 東京站 → 京葉線',[T.jr('山手線'),T.jr('京葉線')]],
-  ['8:00','開園先衝夢幻泉鄉',[],{must:1,note:'要用官方 App 取得 DPA 或 Standby Pass'}],
+  ['8:00','開園先衝夢幻泉鄉',[],{must:1,note:'要用官方 App 取得 DPA 或 Standby Pass',places:[{i:'sea',n:'東京迪士尼海洋',a:'千葉県浦安市舞浜1-13',q:'東京ディズニーシー'}]}],
   ['10:00','玩設施、在園區拍照',[]],
   ['12:00','園區午餐',[]],
   ['13:00','熱門設施（看官方 App 等候時間）',[]],
@@ -398,20 +444,20 @@ const DAYS = [
   ['閉園後','回五反田',[T.jr('京葉線'),T.jr('山手線')]]]},
  {d:'4/15',w:'四',title:'淺草・teamLab・東京鐵塔',sub:'下町到夜景',art:'lantern',items:[
   ['9:00','出發，都營淺草線直達淺草',[T.metro('淺草線')]],
-  ['10:00','淺草寺',[T.walk()],{must:1}],
-  ['10:45','淺草神社',[T.walk()]],
-  ['11:00','八十八淺草店，抹茶甜點當早午餐',[T.walk()]],
-  ['12:00','前往麻布台之丘',[T.metro('地鐵')]],
-  ['13:00','teamLab Borderless',[T.walk()],{must:1,book:1}],
+  ['10:00','淺草寺',[T.walk()],{must:1,places:[{i:'lantern',n:'淺草寺',a:'東京都台東区浅草2-3-1'}]}],
+  ['10:45','淺草神社',[T.walk()],{places:[{i:'shrine',n:'淺草神社',a:'東京都台東区浅草2-3-19'}]}],
+  ['11:00','八十八淺草店，抹茶甜點當早午餐',[T.walk()],{places:[{i:'cup',n:'八十八 淺草店',a:'東京都台東区花川戸2-14-3',q:'八十八 浅草'}]}],
+  ['12:00','前往麻布台之丘',[T.metro('淺草線'),T.metro('日比谷線')],{note:'淺草站搭淺草線至東銀座，轉日比谷線到神谷町站（5 號出口直結麻布台之丘）'}],
+  ['13:00','teamLab Borderless',[T.walk()],{must:1,book:1,places:[{i:'light',n:'teamLab Borderless（麻布台之丘）',a:'東京都港区虎ノ門5-9-1 麻布台ヒルズ ガーデンプラザA B1F',q:'teamLab Borderless 麻布台ヒルズ'}]}],
   ['15:30','麻布台之丘逛街、喝咖啡',[T.walk()]],
-  ['16:45','增上寺拍東京鐵塔 → 芝公園 → 7-Eleven 芝三丁目店附近',[T.walk()],{must:1}],
-  ['19:00','晚餐：Terrace Dining TANGO',[T.walk()],{book:1}],
-  ['20:30','回飯店',[T.metro('地鐵')]]]},
+  ['16:45','增上寺拍東京鐵塔 → 芝公園 → 7-Eleven 芝三丁目店附近',[T.walk()],{must:1,places:[{i:'tower',n:'增上寺',a:'東京都港区芝公園4-7-35'},{i:'tower',n:'東京鐵塔',a:'東京都港区芝公園4-2-8',q:'東京タワー'},{i:'tower',n:'7-Eleven 港區芝三丁目店（拍點）',a:'東京都港区芝3-15-9',q:'セブン-イレブン 港区芝3丁目店'}]}],
+  ['19:00','晚餐：Terrace Dining TANGO',[T.walk()],{book:1,places:[{i:'bowl',n:'Terrace Dining TANGO',a:'東京都港区芝公園3-5-4 渋澤ビル 1F'}]}],
+  ['20:30','回飯店',[T.metro('三田線'),T.metro('淺草線')],{note:'芝公園／御成門站搭三田線至三田，轉都營淺草線回五反田'}]]},
  {d:'4/16',w:'五',title:'回國',sub:'品川 → 成田 → 高雄',art:'plane',items:[
   ['7:00','退房',[]],
-  ['7:30','前往品川',[T.jr('山手線')]],
+  ['7:30','前往品川',[T.jr('山手線')],{places:[{i:'train',n:'品川站',a:'東京都港区高輪3-26-26',q:'品川駅'}]}],
   ['8:19','搭 N’EX，9:29 到成田',[T.jr('N’EX')]],
-  ['9:30','辦登機、托運、退稅、買伴手禮',[]],
+  ['9:30','辦登機、托運、退稅、買伴手禮',[],{places:[{i:'plane',n:'成田國際機場 第 1 航廈',a:'千葉県成田市古込1-1'}]}],
   ['12:45','BR107 起飛',[T.plane('飛機')],{must:1}],
   ['15:40','抵達高雄',[T.plane('飛機')]]]}
 ];
@@ -451,56 +497,59 @@ const ICON = {
  tower:['#E3F1F7','<path d="M28 4V14" fill="none"/><path d="M18 50L25 14H31L38 50" fill="#F2A497"/><rect x="21" y="29" width="14" height="5" rx="2" fill="#fff"/><path d="M21 40H35" fill="none"/>'],
  cake:['#FBE3DE','<path d="M8 30H48V46H8z" fill="#fff"/><path d="M8 38H48" stroke="#F2A497" fill="none"/><path d="M8 30Q8 20 28 20Q48 20 48 30z" fill="#F6D27A"/><circle cx="28" cy="14" r="5" fill="#F2A497"/>']
 };
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function thumbHtml(p){const [bg,svg]=ICON[p.i]||ICON.hotel;return `<div class="thumb" style="background:${bg}"><svg viewBox="0 0 56 56" aria-hidden="true"><g ${S}>${svg}</g></svg></div>`}
 function addrHtml(p){
   const q=encodeURIComponent(p.q||(p.n+' '+p.a));
-  return `<a class="addr" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener"><span class="addr-txt"><b>📍 ${p.n}</b><span>${p.a}</span></span><span class="addr-go" aria-hidden="true">↗</span></a>`;
+  return `<div class="addr-row"><a class="addr" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener"><span class="addr-txt"><b>📍 ${p.n}</b><span>${p.a}</span></span><span class="addr-go" aria-hidden="true">↗</span></a><button type="button" class="addr-cp" data-copy="${esc(p.a)}" aria-label="複製地址：${esc(p.n)}" title="複製日文地址"><b aria-hidden="true">❐</b><span>複製</span></button></div>`;
 }
-/* 地點資料：鍵 = 第幾天(從 0 起)|時間 */
-const P = {
- '0|11:45':[{i:'plane',n:'成田國際機場 第 1 航廈',a:'千葉県成田市古込1-1'}],
- '0|14:30':[{i:'hotel',n:'OMO5 東京五反田',a:'東京都品川区西五反田8-4-13',q:'OMO5東京五反田 東京都品川区西五反田8-4-13'}],
- '0|15:00':[{i:'sweets',n:'BRULEE MERIZE（東京ギフトパレット）',a:'JR 東京站內・八重洲北口剪票口附近',q:'BRULEE MERIZE 東京ギフトパレット店'}],
- '0|17:30':[{i:'bowl',n:'炭焼 うな富士 八重洲店',a:'東京都中央区八重洲2-2-1 東京ミッドタウン八重洲 3F'}],
- '0|19:00':[{i:'station',n:'東京車站地下街',a:'東京都千代田区丸の内1-9-1',q:'東京駅 一番街'}],
- '1|9:00':[{i:'shrine',n:'明治神宮',a:'東京都渋谷区代々木神園町1-1'}],
- '1|10:00':[{i:'bread',n:'吉伊卡哇麵包房（OMOCADO 3F）',a:'東京都渋谷区神宮前4-30-3 東急プラザ表参道原宿',q:'ちいかわベーカリー 東急プラザ表参道原宿'}],
- '1|12:00':[{i:'omu',n:'オムライス&洋食 Yellow（yellow 表参道）',a:'東京都港区南青山5-10-1 H2 AOYAMA BUILDING 2F',q:'yellow 表参道 東京都港区南青山5-10-1 H2 AOYAMA BUILDING'}],
- '1|13:00':[{i:'bag',n:'原宿 竹下通り',a:'東京都渋谷区神宮前1丁目',q:'竹下通り 原宿'},{i:'bag',n:'表參道',a:'東京都渋谷区神宮前4丁目（表参道ヒルズ：神宮前4-12-10）',q:'表参道ヒルズ'},{i:'bag',n:'貓街（キャットストリート）',a:'東京都渋谷区神宮前6丁目（原宿～澀谷間的舊澀谷川步道）',q:'キャットストリート 原宿'}],
- '1|15:00':[{i:'bag',n:'澀谷 PARCO',a:'東京都渋谷区宇田川町15-1'},{i:'bag',n:'MIYASHITA PARK',a:'東京都渋谷区渋谷1-6-10'}],
- '1|17:00':[{i:'sky',n:'SHIBUYA SKY',a:'東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 屋上'}],
- '1|19:00':[{i:'pot',n:'しゃぶしゃぶ つかだ 渋谷店',a:'東京都渋谷区渋谷2-24-12 渋谷スクランブルスクエア 12F',q:'しゃぶしゃぶつかだ 渋谷スクランブルスクエア店'}],
- '2|10:00':[{i:'fuji',n:'河口湖',a:'山梨県南都留郡富士河口湖町',q:'河口湖'}],
- '2|13:00':[{i:'sakura',n:'河口湖北岸（大石公園一帶）',a:'山梨県南都留郡富士河口湖町大石',q:'大石公園 河口湖'}],
- '3|8:30':[{i:'bread',n:'SAISON bakery & coffee',a:'東京都品川区東五反田2-8-3 五反田ASビル 1F'}],
- '3|10:30':[{i:'park',n:'ちいかわパーク（吉伊卡哇樂園）',a:'東京都豊島区東池袋3-3-5 サンシャインシティ アネックス B1F・1F（入口在 B1F）'}],
- '3|12:30':[{i:'bowl',n:'池袋太陽城（Sunshine City）',a:'東京都豊島区東池袋3-1-1',q:'サンシャインシティ 池袋'},{i:'bag',n:'寶可夢中心 MEGATOKYO（太陽城 ALPA 2F）',a:'東京都豊島区東池袋3-1-2 サンシャインシティ アルパ 2F',q:'ポケモンセンターMEGATOKYO'}],
- '3|17:00':[{i:'cake',n:'HARBS 池袋 PARCO 店',a:'東京都豊島区南池袋1-28-2 池袋PARCO 本館 B1F'}],
- '4|8:00':[{i:'sea',n:'東京迪士尼海洋',a:'千葉県浦安市舞浜1-13',q:'東京ディズニーシー'}],
- '5|10:00':[{i:'lantern',n:'淺草寺',a:'東京都台東区浅草2-3-1'}],
- '5|10:45':[{i:'shrine',n:'淺草神社',a:'東京都台東区浅草2-3-19'}],
- '5|11:00':[{i:'cup',n:'八十八 淺草店',a:'東京都台東区花川戸2-14-3',q:'八十八 浅草'}],
- '5|13:00':[{i:'light',n:'teamLab Borderless（麻布台之丘）',a:'東京都港区虎ノ門5-9-1 麻布台ヒルズ ガーデンプラザA B1F',q:'teamLab Borderless 麻布台ヒルズ'}],
- '5|16:45':[{i:'tower',n:'增上寺',a:'東京都港区芝公園4-7-35'},{i:'tower',n:'東京鐵塔',a:'東京都港区芝公園4-2-8',q:'東京タワー'}],
- '5|19:00':[{i:'bowl',n:'Terrace Dining TANGO',a:'東京都港区芝公園3-5-4 渋澤ビル 1F'}],
- '6|7:30':[{i:'train',n:'品川站',a:'東京都港区高輪3-26-26',q:'品川駅'}],
- '6|9:30':[{i:'plane',n:'成田國際機場 第 1 航廈',a:'千葉県成田市古込1-1'}]
-};
-const daysEl=document.getElementById('days'), dayEl=document.getElementById('day');
+const daysEl=document.getElementById('days'), dayEl=document.getElementById('day'), jumpBtn=document.getElementById('jump-today');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const jstFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
+function getTokyoNow(date=new Date()){
+  const parts=Object.fromEntries(jstFmt.formatToParts(date).map(p=>[p.type,p.value]));
+  const y=+parts.year, m=+parts.month, d=+parts.day, h=(+parts.hour)%24, min=+parts.minute;
+  return {y,m,d,ymd:`${m}/${d}`,mins:h*60+min};
+}
+function getTodayIndex(){
+  const now=getTokyoNow();
+  return now.y===2027 ? DAYS.findIndex(d=>d.d===now.ymd) : -1;
+}
+function parseTimeMins(t){
+  const m=String(t).match(/^(\d{1,2}):(\d{2})$/);
+  return m ? (+m[1])*60+(+m[2]) : null;
+}
+function getNextItemIndex(dayIndex){
+  const now=getTokyoNow();
+  if(now.y!==2027 || DAYS[dayIndex].d!==now.ymd) return -1;
+  const items=DAYS[dayIndex].items;
+  for(let idx=0;idx<items.length;idx++){
+    const mins=parseTimeMins(items[idx][0]);
+    if(mins!==null && mins>=now.mins) return idx;
+  }
+  return -1;
+}
+let curDay=0, lastNextIdx=-1;
 function tagHtml(x){return `<span class="tag ${x.c}">${x.t}</span>`}
 function renderDay(i,animate){
+  curDay=i;
   const D=DAYS[i];
+  const nextIdx=getNextItemIndex(i);
+  lastNextIdx=nextIdx;
+  const todayIdx=getTodayIndex();
+  if(jumpBtn) jumpBtn.hidden=!(todayIdx>=0 && curDay!==todayIdx);
   [...daysEl.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
   dayEl.setAttribute('aria-labelledby','tab-'+i);
   dayEl.innerHTML=`<div class="day-head"><svg viewBox="0 0 120 80" aria-hidden="true"><g ${S}>${ART[D.art]}</g></svg>
     <div class="day-meta"><span class="day-kicker">Day ${i+1}・${D.d}（${D.w}）</span><h3>${D.title}</h3><p>${D.sub}</p></div></div>
-    <ol class="tl">${D.items.map(([t,w,tags,o={}])=>{
-      const ps=P[i+'|'+t]||[];
-      return `<li class="${o.must?'must':''}"><div class="t">${t}</div><div>
+    <ol class="tl">${D.items.map(([t,w,tags,o={}],idx)=>{
+      const ps=o.places||[];
+      const isNow=idx===nextIdx;
+      const cls=[o.must?'must':'',isNow?'now':''].filter(Boolean).join(' ');
+      return `<li${cls?` class="${cls}"`:''}><div class="t">${t}</div><div>
       <div class="row"><div class="main">
         <div class="what">${w}</div>
-        <div class="tags">${o.must?'<span class="tag must">★ 必去</span>':''}${tags.map(tagHtml).join('')}${o.book?'<span class="tag book">要預訂</span>':''}</div>
+        <div class="tags">${isNow?'<span class="tag now-tag">● 下一站</span>':''}${o.must?'<span class="tag must">★ 必去</span>':''}${tags.map(tagHtml).join('')}${o.book?'<span class="tag book">要預訂</span>':''}</div>
         ${o.note?`<div class="note">${o.note}</div>`:''}</div>
         ${ps.length?thumbHtml(ps[0]):''}</div>
       ${ps.map(addrHtml).join('')}</div></li>`}).join('')}</ol>
@@ -531,28 +580,96 @@ DAYS.forEach((D,i)=>{
   };
   daysEl.appendChild(b);
 });
-let start=0;
-const today=new Date(), ymd=`${today.getMonth()+1}/${today.getDate()}`;
-if(today.getFullYear()===2027 && DAYS.findIndex(d=>d.d===ymd)>=0) start=DAYS.findIndex(d=>d.d===ymd);
-else { try{const s=+localStorage.getItem('tokyo-day'); if(s>=0&&s<DAYS.length) start=s;}catch(e){} }
+if(jumpBtn){
+  jumpBtn.onclick=()=>{
+    const ti=getTodayIndex();
+    if(ti<0)return;
+    const bh=reduce.matches?'auto':'smooth';
+    renderDay(ti,true);
+    centerTab(daysEl.children[ti],bh);
+    document.getElementById('plan').scrollIntoView({block:'start',behavior:bh});
+  };
+}
+let start=getTodayIndex();
+if(start<0){
+  start=0;
+  try{const s=+localStorage.getItem('tokyo-day'); if(s>=0&&s<DAYS.length) start=s;}catch(e){}
+}
 renderDay(start,false);
 centerTab(daysEl.children[start],'auto');
+setInterval(()=>{
+  const ti=getTodayIndex();
+  if(ti===curDay && getNextItemIndex(curDay)!==lastNextIdx) renderDay(curDay,false);
+  else if(jumpBtn) jumpBtn.hidden=!(ti>=0 && curDay!==ti);
+},60000);
 
-/* countdown: 2027-04-10 00:00 Taiwan time */
-const DEP=new Date('2027-04-10T00:00:00+08:00').getTime(), END=new Date('2027-04-16T23:59:59+08:00').getTime();
+/* swipe left/right on day card */
+let swipeX=0, swipeY=0;
+dayEl.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1)return;
+  swipeX=e.touches[0].clientX; swipeY=e.touches[0].clientY;
+},{passive:true});
+dayEl.addEventListener('touchend',e=>{
+  if(!swipeX && !swipeY)return;
+  const t=e.changedTouches[0];
+  const dx=t.clientX-swipeX, dy=t.clientY-swipeY;
+  swipeX=0; swipeY=0;
+  if(Math.abs(dx)<56 || Math.abs(dx)<Math.abs(dy)*1.5)return;
+  const next=dx<0?curDay+1:curDay-1;
+  if(next<0||next>=DAYS.length)return;
+  const bh=reduce.matches?'auto':'smooth';
+  renderDay(next,true);
+  centerTab(daysEl.children[next],bh);
+  const plan=document.getElementById('plan');
+  if(plan && plan.getBoundingClientRect().top<(document.querySelector('nav')?.offsetHeight||64)){
+    plan.scrollIntoView({block:'start',behavior:bh});
+  }
+},{passive:true});
+
+/* copy address */
+async function copyText(txt){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{await navigator.clipboard.writeText(txt);return true;}catch(e){}
+  }
+  const ta=document.createElement('textarea');
+  ta.value=txt; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0;pointer-events:none';
+  document.body.appendChild(ta); ta.select();
+  let ok=false; try{ok=document.execCommand('copy');}catch(e){}
+  ta.remove(); return ok;
+}
+const srMsg=document.getElementById('sr-msg');
+document.addEventListener('click',async e=>{
+  const btn=e.target.closest('[data-copy]');
+  if(!btn)return;
+  const ok=await copyText(btn.dataset.copy);
+  if(!ok)return;
+  clearTimeout(btn._t);
+  if(!btn._orig) btn._orig=btn.innerHTML;
+  btn.classList.add('ok');
+  btn.innerHTML=btn.classList.contains('addr-cp')?'<b aria-hidden="true">✓</b><span>已複製</span>':'✓ 已複製';
+  if(srMsg) srMsg.textContent='已複製地址';
+  btn._t=setTimeout(()=>{btn.classList.remove('ok');btn.innerHTML=btn._orig;},1800);
+});
+
+/* countdown: 2027-04-10 07:00 Taiwan time (BR108) */
+const DEP=new Date('2027-04-10T07:00:00+08:00').getTime(), END=new Date('2027-04-16T23:59:59+08:00').getTime();
+const cdD=document.getElementById('cd-d'), cdH=document.getElementById('cd-h'), cdM=document.getElementById('cd-m'), cdMsg=document.getElementById('cd-msg'), cdBox=document.getElementById('count');
+function setTxt(el,v){const s=String(v);if(el.textContent!==s)el.textContent=s}
+let cdTimer=0;
 function tick(){
-  const now=Date.now(), diff=DEP-now, msg=document.getElementById('cd-msg');
+  const now=Date.now(), diff=DEP-now;
   if(diff>0){
-    document.getElementById('cd-d').textContent=Math.floor(diff/864e5);
-    document.getElementById('cd-h').textContent=Math.floor(diff/36e5)%24;
-    document.getElementById('cd-m').textContent=Math.floor(diff/6e4)%60;
-    msg.textContent='距離出發還有';
+    setTxt(cdD,Math.floor(diff/864e5));
+    setTxt(cdH,Math.floor(diff/36e5)%24);
+    setTxt(cdM,Math.floor(diff/6e4)%60);
+    setTxt(cdMsg,'距離出發還有');
   }else{
-    document.getElementById('count').style.display='none';
-    msg.textContent= now<END ? '旅行進行中，好好享受東京！' : '旅程結束，歡迎回家 ✿';
+    cdBox.style.display='none';
+    setTxt(cdMsg, now<END ? '旅行進行中，好好享受東京！' : '旅程結束，歡迎回家 ✿');
+    if(now>=END && cdTimer){clearInterval(cdTimer);cdTimer=0;}
   }
 }
-tick(); setInterval(tick,30000);
+tick(); if(Date.now()<END) cdTimer=setInterval(tick,30000);
 
 /* todo */
 const TODO=[
@@ -655,6 +772,19 @@ addEventListener('scroll',()=>{if(!navRaf)navRaf=requestAnimationFrame(()=>{navR
 addEventListener('resize',syncNav,{passive:true});
 links.forEach(a=>a.addEventListener('click',()=>setActiveNav(a.getAttribute('href').slice(1))));
 syncNav();
+
+/* pause off-screen svg animations for battery */
+if('IntersectionObserver' in window){
+  const animObs=new IntersectionObserver(entries=>{
+    entries.forEach(en=>en.target.classList.toggle('paused',!en.isIntersecting));
+  },{threshold:0});
+  document.querySelectorAll('.hero>svg,.flights,.hotel>svg').forEach(el=>animObs.observe(el));
+}
+
+/* PWA service worker */
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){
+  addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+}
 </script>
 </body>
 </html>
