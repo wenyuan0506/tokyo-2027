@@ -15,11 +15,11 @@
   --paper:#FFFCF6; --ink:#3E3A39; --ink-sub:#5F5957; --ink-muted:#665F5D; --focus:#245D7A;
   --coral:#F2A497; --yellow:#F6D27A; --water:#A8D3E6; --green:#B9DAA5;
   --coral-l:#FBE3DE; --yellow-l:#FCF1D3; --water-l:#E3F1F7; --green-l:#E8F3E1;
-  --r:22px; --line:3px; --nav-h:62px;
+  --r:22px; --line:3px; --nav-h:62px; --days-h:84px;
   --tl-t:52px; --tl-gap:28px; --tl-x:66px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px + env(safe-area-inset-top))}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px + env(safe-area-inset-top));scroll-padding-bottom:calc(var(--days-h) + env(safe-area-inset-bottom))}
 body{background:var(--paper);color:var(--ink);font-family:"Huninn","PingFang TC","Noto Sans TC",sans-serif;line-height:1.6;-webkit-text-size-adjust:100%;overflow-x:clip}
 svg{display:block;max-width:100%}
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:12px}
@@ -33,7 +33,7 @@ nav a{display:flex;align-items:center;justify-content:center;min-height:44px;col
 nav a:focus-visible{outline-offset:2px}
 nav a.on{background:var(--yellow);border-color:var(--ink);box-shadow:0 2px 0 var(--ink)}
 nav a:active{transform:translateY(1px);box-shadow:none}
-main{padding-top:calc(var(--nav-h) + 18px + env(safe-area-inset-top));padding-bottom:calc(52px + env(safe-area-inset-bottom))}
+main{padding-top:calc(var(--nav-h) + 18px + env(safe-area-inset-top));padding-bottom:calc(52px + var(--days-h) + env(safe-area-inset-bottom))}
 
 section{margin-top:32px}
 section:first-child{margin-top:0}
@@ -72,7 +72,8 @@ h2::before{content:"";flex:0 0 auto;width:14px;height:14px;border-radius:50%;bac
 .dash{width:100px;max-width:100%}
 
 /* day tabs */
-.days{display:flex;gap:8px;overflow-x:auto;padding:8px 16px 12px;margin:0 -16px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}
+/* 固定在畫面最下方，和頁首一樣 */
+.days{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--paper);border-top:var(--line) solid var(--ink);box-shadow:0 -3px 0 rgba(62,58,57,.08);display:flex;gap:8px;overflow-x:auto;padding:12px max(16px,calc((100% - 528px)/2),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,calc((100% - 528px)/2),env(safe-area-inset-left));scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}
 .days::-webkit-scrollbar{display:none}
 .days button{flex:0 0 auto;min-width:68px;min-height:54px;scroll-snap-align:start;font-family:inherit;color:var(--ink);background:#fff;border:var(--line) solid var(--ink);border-radius:18px;padding:7px 10px;text-align:center;cursor:pointer;box-shadow:0 3px 0 var(--ink);transition:transform .15s,background-color .15s,box-shadow .15s}
 .days button:focus-visible{outline-offset:2px}
@@ -187,7 +188,7 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
   .days button:hover,.days button[aria-selected="true"],.addr:hover,.btn:hover{transform:none}
 }
 @media (min-width:520px){
-  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:0;padding:8px 0 12px;overflow-x:visible}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;overflow-x:visible}
   .days button{min-width:0}
 }
 @media (max-width:420px){
@@ -305,8 +306,8 @@ footer{text-align:center;font-size:13.5px;color:var(--ink-sub);margin-top:36px}
   <!-- PLAN -->
   <section id="plan">
     <h2>每日行程</h2>
-    <div class="days" role="tablist" id="days"></div>
     <div class="card" id="day" role="tabpanel"></div>
+    <div class="days" role="tablist" id="days"></div>
   </section>
 
   <!-- TODO -->
@@ -507,6 +508,7 @@ function renderDay(i,animate){
   if(animate&&!reduce.matches){dayEl.classList.remove('bounce');void dayEl.offsetWidth;dayEl.classList.add('bounce');}
   try{localStorage.setItem('tokyo-day',i)}catch(e){}
 }
+function centerTab(b,bh){daysEl.scrollTo({left:b.offsetLeft-(daysEl.clientWidth-b.offsetWidth)/2,behavior:bh})}
 DAYS.forEach((D,i)=>{
   const b=document.createElement('button');
   b.type='button';
@@ -514,7 +516,12 @@ DAYS.forEach((D,i)=>{
   b.setAttribute('role','tab');
   b.setAttribute('aria-controls','day');
   b.innerHTML=`<b>${D.d}</b><small>週${D.w}</small>`;
-  b.onclick=()=>{renderDay(i,true);b.scrollIntoView({inline:'center',block:'nearest',behavior:reduce.matches?'auto':'smooth'})};
+  b.onclick=e=>{
+    renderDay(i,true);
+    const bh=reduce.matches?'auto':'smooth';
+    centerTab(b,bh);
+    document.getElementById('plan').scrollIntoView({block:'start',behavior:bh}); // 切換日期後回到當天行程開頭
+  };
   b.onkeydown=e=>{
     const next=e.key==='ArrowRight'?(i+1)%DAYS.length:e.key==='ArrowLeft'?(i-1+DAYS.length)%DAYS.length:-1;
     if(next<0)return;
@@ -529,6 +536,7 @@ const today=new Date(), ymd=`${today.getMonth()+1}/${today.getDate()}`;
 if(today.getFullYear()===2027 && DAYS.findIndex(d=>d.d===ymd)>=0) start=DAYS.findIndex(d=>d.d===ymd);
 else { try{const s=+localStorage.getItem('tokyo-day'); if(s>=0&&s<DAYS.length) start=s;}catch(e){} }
 renderDay(start,false);
+centerTab(daysEl.children[start],'auto');
 
 /* countdown: 2027-04-10 00:00 Taiwan time */
 const DEP=new Date('2027-04-10T00:00:00+08:00').getTime(), END=new Date('2027-04-16T23:59:59+08:00').getTime();
