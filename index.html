@@ -119,13 +119,20 @@ h2::before{content:"✿";content:"✿" / "";flex:0 0 auto;font-size:17px;line-he
 .tl::before{content:"";position:absolute;left:var(--tl-x);top:20px;bottom:20px;transform:translateX(-50%);border-left:3px dashed rgba(233,138,164,.45)}
 .tl li{display:grid;grid-template-columns:var(--tl-t) minmax(0,1fr);gap:var(--tl-gap);padding:12px 0 0;position:relative}
 .tl li::before{content:"";position:absolute;left:var(--tl-x);top:17px;transform:translateX(-50%);width:14px;height:14px;border-radius:50%;background:#fff;border:var(--line) solid var(--ink);z-index:1}
-.tl li.must::before{width:15px;height:15px;border-radius:0;background:var(--yellow);box-shadow:0 0 0 3px var(--yellow-l);clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.tl li.must::before{background:var(--yellow)}
 .tl li.now::before{background:var(--coral);box-shadow:0 0 0 4px var(--coral-l);animation:tlBreathe 2s ease-in-out infinite}
 .tl li.now>div:last-child{background:var(--pink-l);margin:-4px -4px 4px 0;padding:8px 10px 10px;border-radius:14px;border:2px solid var(--ink)}
 @keyframes tlBreathe{0%,100%{box-shadow:0 0 0 4px var(--coral-l)}50%{box-shadow:0 0 0 9px rgba(242,164,151,.28)}}
 .tl li.now:not(:last-child)>div:last-child{padding-bottom:10px;border-bottom:2px solid var(--ink)}
 .tl li:not(:last-child)>div:last-child{padding-bottom:12px;border-bottom:2px dashed rgba(62,58,57,.12)}
 .tl li:last-child{padding-bottom:4px}
+.tl-wrap{position:relative}
+.tl-fill{position:absolute;left:var(--tl-x);top:20px;width:3px;height:var(--prog,0px);transform:translateX(-50%);background:var(--pink-d);border-radius:3px;pointer-events:none;transition:height .8s var(--spring);display:none;z-index:0}
+.tl-mark{position:absolute;left:var(--tl-x);top:var(--mark-y,0px);width:22px;height:22px;transform:translate(-50%,-50%);display:none;place-items:center;border-radius:50%;background:var(--pink);border:var(--line) solid var(--ink);color:#fff;font-size:12px;line-height:1;z-index:2;pointer-events:none;transition:top .8s var(--spring);animation:markBob 1.6s ease-in-out infinite alternate}
+@keyframes markBob{to{transform:translate(-50%,calc(-50% - 2px))}}
+.tl-wrap.live .tl-fill{display:block}
+.tl-wrap.live .tl-mark{display:grid}
+.tl-wrap.done .tl-fill{display:block}
 .tl .t{font-size:14.5px;line-height:1.45;text-align:right;padding-top:2px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .tl .what{font-size:16px;line-height:1.45}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
@@ -144,8 +151,6 @@ h2::before{content:"✿";content:"✿" / "";flex:0 0 auto;font-size:17px;line-he
 .tag.now-tag{background:var(--coral);color:var(--ink)}
 .row{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
 .row .main{flex:1;min-width:0}
-.thumb{flex:0 0 56px;width:56px;height:56px;border:var(--line) solid var(--ink);border-radius:16px;overflow:hidden;box-shadow:0 2px 0 var(--ink)}
-.thumb svg{width:100%;height:100%}
 .addr{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;margin-top:8px;font-size:12.5px;line-height:1.45;color:var(--ink);text-decoration:none;padding:8px 10px;background:var(--yellow-l);border:2px solid var(--ink);border-radius:14px;box-shadow:0 2px 0 var(--ink);overflow-wrap:anywhere;word-break:normal;transition:background-color .28s var(--spring),transform .28s var(--spring),box-shadow .28s var(--spring)}
 .addr + .addr{margin-top:6px}
 .addr-txt{flex:1;min-width:0}
@@ -245,6 +250,7 @@ footer::before{content:"✿ ❀ ✿";content:"✿ ❀ ✿" / "";display:block;ma
   .petal{opacity:0}
   .days button:hover,.days button[aria-selected="true"],.today-btn:hover,.addr:hover,.btn:hover,.tag:hover,.todo-link:hover{transform:none}
   .addr:hover .addr-go{transform:none}
+  .tl-fill,.tl-mark{transition:none;animation:none}
 }
 @media (min-width:520px){
   .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;overflow-x:visible}
@@ -257,7 +263,6 @@ footer::before{content:"✿ ❀ ✿";content:"✿ ❀ ✿" / "";display:block;ma
   .flight .ap{font-size:28px}
   .day-head{gap:12px}
   .day-head svg{width:96px}
-  .thumb{flex:0 0 52px;width:52px;height:52px}
   .todo-links{padding-left:38px}
 }
 @media (max-width:360px){
@@ -513,42 +518,18 @@ const ART = {
  plane:`<g class="cloud"><path d="M6 64q0-10 10-10q5-9 15-5q9-5 14 4q10 0 10 11z" fill="#fff"/></g><g class="cloud c2"><path d="M70 72q0-8 8-8q4-7 12-4q7-4 11 3q8 0 8 9z" fill="#fff"/></g><g class="float"><path d="M20 38L86 32L102 16L110 18L102 36L86 42L20 44z" fill="#A8D3E6"/><path d="M50 36L66 20H74L68 35M52 43L64 54H72L68 42"  fill="#F6D27A"/></g><circle cx="100" cy="58" r="0"/>`
 };
 
-/* 縮圖：手繪風插圖（非實景照片），依地點類型顯示 */
-const ICON = {
- plane:['#A8D3E6','<path d="M8 32L38 27L46 14L51 16L46 31L38 35L8 37z" fill="#fff"/><path d="M22 30L30 16H35L32 29M24 35L31 46H36L33 34" fill="#F6D27A"/>'],
- train:['#E3F1F7','<rect x="9" y="12" width="38" height="28" rx="9" fill="#fff"/><rect x="14" y="18" width="12" height="9" rx="2" fill="#A8D3E6"/><rect x="30" y="18" width="12" height="9" rx="2" fill="#A8D3E6"/><path d="M9 33H47" stroke="#F2A497"/><path d="M16 40L12 48M40 40L44 48"/>'],
- hotel:['#FCF1D3','<rect x="14" y="14" width="28" height="34" rx="3" fill="#fff"/><path d="M12 15L28 6L44 15z" fill="#F2A497"/><g fill="#A8D3E6"><rect x="19" y="21" width="7" height="6"/><rect x="30" y="21" width="7" height="6"/><rect x="19" y="32" width="7" height="6"/><rect x="30" y="32" width="7" height="6"/></g>'],
- sweets:['#FBE3DE','<path d="M10 28H46L42 46H14z" fill="#fff"/><ellipse cx="28" cy="28" rx="18" ry="6" fill="#F6D27A"/><path d="M20 27H23M30 28H34" stroke-width="2"/>'],
- bowl:['#FCF1D3','<path d="M8 26H48Q46 46 28 46Q10 46 8 26z" fill="#fff"/><path d="M14 29H42Q38 37 28 37Q18 37 14 29z" fill="#F2A497" stroke-width="0"/><path d="M20 20Q18 14 22 10M30 20Q28 14 32 10" fill="none"/>'],
- station:['#FBE3DE','<rect x="8" y="22" width="40" height="24" rx="3" fill="#F2A497"/><path d="M6 24Q14 10 22 24z" fill="#A8D3E6"/><path d="M34 24Q42 10 50 24z" fill="#A8D3E6"/><rect x="22" y="18" width="12" height="8" fill="#fff"/><path d="M24 46V36H32V46" fill="#FCF1D3"/>'],
- shrine:['#E8F3E1','<path d="M8 14Q28 8 48 14L47 19Q28 14 9 19z" fill="#F2A497"/><rect x="13" y="22" width="30" height="5" rx="2" fill="#F2A497"/><path d="M17 18V48M39 18V48" stroke-width="5"/>'],
- bread:['#FCF1D3','<path d="M8 34Q8 18 28 18Q48 18 48 34Q48 42 40 42H16Q8 42 8 34z" fill="#F6D27A"/><path d="M20 24L24 32M30 22L34 31M38 26L40 33" stroke-width="2.5"/>'],
- omu:['#FCF1D3','<ellipse cx="28" cy="38" rx="21" ry="9" fill="#fff"/><path d="M10 36Q10 20 28 20Q46 20 46 36Q40 42 28 42Q16 42 10 36z" fill="#F6D27A"/><path d="M16 30Q22 26 28 32T40 28" stroke="#F2A497" fill="none"/>'],
- bag:['#E3F1F7','<path d="M12 20H44L47 48H9z" fill="#F2A497"/><path d="M20 20V15Q20 9 28 9Q36 9 36 15V20" fill="none"/><circle cx="21" cy="29" r="2" fill="#3E3A39"/><circle cx="35" cy="29" r="2" fill="#3E3A39"/>'],
- sky:['#E3F1F7','<rect x="8" y="14" width="40" height="34" rx="5" fill="#A8D3E6"/><circle cx="36" cy="26" r="6" fill="#F6D27A"/><path d="M8 40H48" fill="none"/><path d="M8 40L18 32L26 38L34 34L48 42V48H8z" fill="#fff" stroke-width="0"/>'],
- pot:['#FBE3DE','<path d="M10 24H46L42 46H14z" fill="#fff"/><path d="M6 24H50M22 16Q20 10 24 6M32 16Q30 10 34 6M14 33H42" fill="none"/>'],
- fuji:['#E3F1F7','<path d="M4 46L28 14L52 46z" fill="#A8D3E6"/><path d="M20 26L28 14L36 26L32 24L28 29L24 24z" fill="#fff"/>'],
- sakura:['#FBE3DE','<g fill="#F2A497"><circle cx="28" cy="16" r="8"/><circle cx="40" cy="25" r="8"/><circle cx="35" cy="39" r="8"/><circle cx="21" cy="39" r="8"/><circle cx="16" cy="25" r="8"/></g><circle cx="28" cy="29" r="5" fill="#F6D27A"/>'],
- park:['#FCF1D3','<circle cx="28" cy="24" r="16" fill="#fff"/><path d="M28 8V40M12 24H44M17 13L39 35M39 13L17 35" stroke-width="2" fill="none"/><path d="M20 52L28 24L36 52" fill="none"/><circle cx="28" cy="24" r="3" fill="#F6D27A"/>'],
- sea:['#E3F1F7','<path d="M26 8V34H44z" fill="#fff"/><path d="M26 8V40" fill="none"/><path d="M12 38H44L40 46H16z" fill="#F2A497"/><path d="M4 50Q10 44 16 50T28 50T40 50T52 50" fill="none"/>'],
- lantern:['#FBE3DE','<path d="M28 4V10" fill="none"/><rect x="14" y="10" width="28" height="36" rx="14" fill="#F2A497"/><path d="M16 20H40M14 28H42M16 36H40" stroke-width="2"/><rect x="20" y="8" width="16" height="5" rx="2" fill="#3E3A39"/><rect x="20" y="44" width="16" height="5" rx="2" fill="#3E3A39"/>'],
- cup:['#E8F3E1','<path d="M10 22H42V34Q42 46 26 46Q10 46 10 34z" fill="#B9DAA5"/><path d="M42 26H48Q50 34 42 36" fill="none"/><path d="M20 16Q18 10 22 6M30 16Q28 10 32 6" fill="none"/>'],
- light:['#E3F1F7','<circle cx="16" cy="18" r="7" fill="#F6D27A"/><circle cx="38" cy="14" r="5" fill="#F6D27A"/><circle cx="30" cy="34" r="9" fill="#F2A497"/><circle cx="12" cy="40" r="5" fill="#B9DAA5"/><circle cx="44" cy="42" r="6" fill="#fff"/>'],
- tower:['#E3F1F7','<path d="M28 4V14" fill="none"/><path d="M18 50L25 14H31L38 50" fill="#F2A497"/><rect x="21" y="29" width="14" height="5" rx="2" fill="#fff"/><path d="M21 40H35" fill="none"/>'],
- cake:['#FBE3DE','<path d="M8 30H48V46H8z" fill="#fff"/><path d="M8 38H48" stroke="#F2A497" fill="none"/><path d="M8 30Q8 20 28 20Q48 20 48 30z" fill="#F6D27A"/><circle cx="28" cy="14" r="5" fill="#F2A497"/>']
-};
-function thumbHtml(p){const [bg,svg]=ICON[p.i]||ICON.hotel;return `<div class="thumb" style="background:${bg}"><svg viewBox="0 0 56 56" aria-hidden="true"><g ${S}>${svg}</g></svg></div>`}
 function addrHtml(p){
   const q=encodeURIComponent(p.q||(p.n+' '+p.a));
   return `<a class="addr" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener"><span class="addr-txt"><b>📍 ${p.n}</b><span>${p.a}</span></span><span class="addr-go" aria-hidden="true">↗</span></a>`;
 }
 const daysEl=document.getElementById('days'), dayEl=document.getElementById('day'), jumpBtn=document.getElementById('jump-today');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const jstFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false});
-function getTokyoNow(date=new Date()){
+const NOW_OFFSET=(()=>{try{const q=new URLSearchParams(location.search).get('now');if(!q)return 0;const t=Date.parse(q.length===16?q+':00+09:00':q);return isNaN(t)?0:t-Date.now();}catch(e){return 0}})();
+const jstFmt=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+function getTokyoNow(date=new Date(Date.now()+NOW_OFFSET)){
   const parts=Object.fromEntries(jstFmt.formatToParts(date).map(p=>[p.type,p.value]));
-  const y=+parts.year, m=+parts.month, d=+parts.day, h=(+parts.hour)%24, min=+parts.minute;
-  return {y,m,d,ymd:`${m}/${d}`,mins:h*60+min};
+  const y=+parts.year, m=+parts.month, d=+parts.day, h=(+parts.hour)%24, min=+parts.minute, sec=+parts.second;
+  return {y,m,d,ymd:`${m}/${d}`,mins:h*60+min,t:h*60+min+sec/60};
 }
 function getTodayIndex(){
   const now=getTokyoNow();
@@ -581,7 +562,7 @@ function renderDay(i,animate){
   dayEl.setAttribute('aria-labelledby','tab-'+i);
   dayEl.innerHTML=`<div class="day-head"><svg viewBox="0 0 120 80" aria-hidden="true"><g ${S}>${ART[D.art]}</g></svg>
     <div class="day-meta"><span class="day-kicker">Day ${i+1}・${D.d}（${D.w}）</span><h3>${D.title}</h3><p>${D.sub}</p></div></div>
-    <ol class="tl">${D.items.map(([t,w,tags,o={}],idx)=>{
+    <div class="tl-wrap"><ol class="tl">${D.items.map(([t,w,tags,o={}],idx)=>{
       const ps=o.places||[];
       const isNow=idx===nextIdx;
       const cls=[o.must?'must':'',isNow?'now':''].filter(Boolean).join(' ');
@@ -589,12 +570,48 @@ function renderDay(i,animate){
       <div class="row"><div class="main">
         <div class="what">${w}</div>
         <div class="tags">${isNow?'<span class="tag now-tag">● 下一站</span>':''}${o.must?'<span class="tag must">★ 必去</span>':''}${tags.map(tagHtml).join('')}${o.book?'<span class="tag book">要預訂</span>':''}${o.nobook?'<span class="tag nobook">不可預約</span>':''}${o.tb?`<a class="tag tb" href="${o.tb[1]}" target="_blank" rel="noopener" aria-label="在 Tabelog 查看（${o.tb[0]} 分）">Tabelog ★ ${o.tb[0]} ↗</a>`:''}</div>
-        ${o.note?`<div class="note">${o.note}</div>`:''}</div>
-        ${ps.length?thumbHtml(ps[0]):''}</div>
-      ${ps.map(addrHtml).join('')}</div></li>`}).join('')}</ol>
+        ${o.note?`<div class="note">${o.note}</div>`:''}</div></div>
+      ${ps.map(addrHtml).join('')}</div></li>`}).join('')}</ol><span class="tl-fill" aria-hidden="true"></span><span class="tl-mark" aria-hidden="true">✿</span></div>
     <div class="legend"><span class="legend-lbl">圖例</span><span class="tag jr">JR</span><span class="tag metro">地鐵</span><span class="tag bus">巴士</span><span class="tag plane">飛機</span><span class="tag walk">步行</span><span class="tag must">★ 必去</span><span class="tag book">要預訂</span><span class="tag nobook">不可預約</span></div>`;
   if(animate&&!reduce.matches){dayEl.classList.remove('bounce');void dayEl.offsetWidth;dayEl.classList.add('bounce');}
+  updateProgress();
   try{localStorage.setItem('tokyo-day',i)}catch(e){}
+}
+function updateProgress(){
+  const wrap=dayEl.querySelector('.tl-wrap');
+  if(!wrap)return;
+  wrap.classList.remove('live','done');
+  const now=getTokyoNow();
+  const ti=getTodayIndex();
+  if(ti<0||curDay>ti)return;
+  const lis=wrap.querySelectorAll('.tl>li');
+  const items=DAYS[curDay].items;
+  const pts=[];
+  lis.forEach((li,idx)=>{
+    const tm=parseTimeMins(items[idx][0]);
+    if(tm===null)return;
+    pts.push({t:tm,y:li.offsetTop+24});
+  });
+  if(!pts.length)return;
+  if(curDay<ti){
+    wrap.classList.add('done');
+    wrap.style.setProperty('--prog',Math.max(0,pts[pts.length-1].y-20)+'px');
+    return;
+  }
+  let y=pts[pts.length-1].y;
+  if(now.t<=pts[0].t)y=pts[0].y;
+  else if(now.t>=pts[pts.length-1].t)y=pts[pts.length-1].y;
+  else{
+    for(let k=0;k<pts.length-1;k++){
+      if(pts[k].t<=now.t&&now.t<pts[k+1].t){
+        y=pts[k].y+(pts[k+1].y-pts[k].y)*(now.t-pts[k].t)/(pts[k+1].t-pts[k].t);
+        break;
+      }
+    }
+  }
+  wrap.style.setProperty('--prog',Math.max(0,y-20)+'px');
+  wrap.style.setProperty('--mark-y',y+'px');
+  wrap.classList.add('live');
 }
 function centerTab(b,bh){daysEl.scrollTo({left:b.offsetLeft-(daysEl.clientWidth-b.offsetWidth)/2,behavior:bh})}
 DAYS.forEach((D,i)=>{
@@ -641,6 +658,8 @@ setInterval(()=>{
   if(ti===curDay && getNextItemIndex(curDay)!==lastNextIdx) renderDay(curDay,false);
   else if(jumpBtn) jumpBtn.hidden=!(ti>=0 && curDay!==ti);
 },60000);
+setInterval(updateProgress,30000);
+if('ResizeObserver' in window)new ResizeObserver(()=>updateProgress()).observe(dayEl);
 
 /* swipe left/right on day card */
 let swipeX=0, swipeY=0;
